@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Portfolio Phùng Đức Duy</title>
+<meta name="claude:search" content="Portfolio học tập một trang của sinh viên Phùng Đức Duy, gồm giới thiệu, sáu bài tập và tổng kết. Nền xanh hoàng gia lấp lánh, có rèm mở, cánh hoa rơi và nhạc bật tắt được.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--t:#f2f5ff;--a:#f3d58a;--l:rgba(243,213,138,.35);--c:rgba(10,24,80,.72)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;color:var(--t);font:16px/1.7 system-ui,sans-serif;background:radial-gradient(ellipse at 50% 0,#2447b8 0,#0f2478 40%,#060f3d 100%) fixed #060f3d}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+header{position:sticky;top:0;z-index:6;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:12px;background:rgba(5,12,50,.88);border-bottom:1px solid var(--l)}
+header a{color:var(--a);text-decoration:none;padding:2px 10px}
+main{max-width:940px;margin:auto;padding:24px 16px}
+section,.bai{background:var(--c);border:1px solid var(--l);border-radius:18px;padding:22px;margin:26px 0;box-shadow:0 0 28px rgba(80,130,255,.25)}
+.bai section{background:none;border:0;box-shadow:none;padding:0;margin:20px 0}
+h1,h2{font-family:Georgia,serif;color:var(--a);line-height:1.25;text-shadow:0 0 14px rgba(243,213,138,.4)}h1{font-size:2.2rem;margin:.2em 0}
+a{color:#a9c4ff}.k{color:var(--a);font-weight:700;margin:0;letter-spacing:.04em}
+.hero{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center}
+img{max-width:100%;border-radius:12px;border:1px solid var(--l)}
+.hero img.av{width:210px;height:260px;object-fit:cover;border:3px solid var(--a);border-radius:110px 110px 16px 16px;box-shadow:0 0 30px rgba(243,213,138,.45)}
+.two,.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));align-items:start}
+.two>section{margin:0}
+.card{display:block;border:1px solid var(--l);border-radius:14px;padding:16px;color:inherit;text-decoration:none;background:rgba(36,71,184,.35);transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 0 22px rgba(243,213,138,.45)}.card h3{margin:4px 0}
+figure{margin:12px 0}figcaption{font-size:.85rem;opacity:.8}
+pre{background:rgba(0,0,30,.5);border:1px solid var(--l);border-radius:10px;padding:14px;overflow:auto}.pr{white-space:pre-wrap}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--l);padding:8px;text-align:left}th{color:var(--a)}
+footer{text-align:center;padding:30px 16px 80px;opacity:.75;font-size:.85rem}
+#music{position:fixed;right:16px;bottom:16px;z-index:8;border:1px solid var(--a);background:#0b1a63;color:var(--a);border-radius:30px;padding:10px 16px;font:inherit;cursor:pointer}
+#curtain{position:fixed;inset:0;z-index:10;overflow:hidden}
+#curtain i{position:absolute;top:0;bottom:0;width:50.5%;background:repeating-linear-gradient(90deg,#06104a 0,#1c3da8 34px,#2f5ad6 46px,#0a1b6b 80px);box-shadow:0 0 40px #000;transition:transform 1.8s cubic-bezier(.7,0,.25,1)}
+#curtain i:first-child{left:0;border-right:3px solid var(--a)}#curtain i:nth-child(2){right:0;border-left:3px solid var(--a)}
+#curtain div{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:20px;transition:opacity .5s}
+#curtain button{justify-self:center;margin-top:16px;padding:12px 30px;border-radius:30px;border:0;background:var(--a);color:#0a1553;font:700 1rem system-ui;cursor:pointer}
+#curtain.open{pointer-events:none;visibility:hidden;transition:visibility 0s 1.9s}
+#curtain.open i:first-child{transform:translateX(-101%)}#curtain.open i:nth-child(2){transform:translateX(101%)}#curtain.open div{opacity:0}
+</style>
+</head>
+<body>
+<div id="curtain">
+<i>
+</i>
+<i>
+</i>
+<div>
+<p class="k">Portfolio Kỹ thuật số</p>
+<h1>Phùng Đức Duy</h1>
+<button id="open">✦ Mở rèm ✦</button>
+</div>
+</div>
+<canvas id="fx">
+</canvas>
+<header>
+<a href="#gioi-thieu">Giới thiệu</a>
+<a href="#du-an">Dự án</a>
+<a href="#bai1">Bài 1</a>
+<a href="#bai2">Bài 2</a>
+<a href="#bai3">Bài 3</a>
+<a href="#bai4">Bài 4</a>
+<a href="#bai5">Bài 5</a>
+<a href="#bai6">Bài 6</a>
+<a href="#tong-ket">Tổng kết</a>
+</header>
+<main>
+<section class="hero" id="gioi-thieu">
+<div>
+<p class="k">Portfolio Kỹ thuật số</p>
+<h1>Phùng Đức Duy</h1>
+<p>Sinh viên lớp K70 Khoa học Quản lý · MSSV 25030693</p>
+<p>Trường ĐH Khoa học Xã hội và Nhân văn, ĐHQGHN</p>
+<p>Email: 25030693@sv.ussh.edu.vn · Sở thích: nấu ăn, nghe nhạc, đi bộ, kết bạn</p>
+</div>
+<img class="av" src="img/avatar.jpg" alt="Ảnh chân dung Phùng Đức Duy">
+</section>
+<section class="two">
+<div>
+<h2>Mục tiêu học tập</h2>
+<p>Trong quá trình học tập ngành Khoa học Quản lý, mục tiêu của bản thân là nắm vững kiến thức cơ sở và chuyên ngành về khoa học quản lý, quản trị tổ chức, quản lý nhân sự, quản lý nguồn lực và hoạch định chính sách. Đồng thời, biết vận dụng những kiến thức đã học vào giải quyết các vấn đề thực tiễn trong hoạt động quản lý tại các cơ quan, tổ chức và doanh nghiệp.</p>
+<p>Bên cạnh việc trau dồi kiến thức chuyên môn, cần chú trọng phát triển các kỹ năng cần thiết như lập kế hoạch, tổ chức công việc, quản lý thời gian, giao tiếp, thuyết trình và làm việc nhóm. Ngoài ra, chủ động nâng cao trình độ ngoại ngữ, tin học và khả năng ứng dụng công nghệ số vào hoạt động quản lý để đáp ứng yêu cầu của môi trường làm việc hiện đại.</p>
+</div>
+<div>
+<h2>Định hướng phát triển cá nhân</h2>
+<p>Định hướng phát triển bản thân là trở thành một người có tư duy quản lý khoa học, khả năng phân tích và giải quyết vấn đề một cách logic, sáng tạo. Không ngừng học hỏi, cập nhật kiến thức mới và rèn luyện khả năng thích nghi trước những thay đổi trong môi trường học tập cũng như công việc.</p>
+<p>Bên cạnh đó, cần xây dựng những phẩm chất cần thiết của một người làm công tác quản lý như tinh thần trách nhiệm, tính kỷ luật, sự chủ động, khả năng lãnh đạo và kỹ năng phối hợp với mọi người. Từng bước tích lũy kinh nghiệm thực tế thông qua các hoạt động tập thể, hoạt động ngoại khóa và các dự án liên quan đến chuyên ngành.</p>
+</div>
+</section>
+<section>
+<h2>Mục tiêu của Portfolio</h2>
+<p>Thể hiện các kỹ năng số đã học và lưu trữ sản phẩm học tập ở một nơi để dễ truy cập, chia sẻ.</p>
+</section>
+<section id="du-an">
+<h2>Dự án</h2>
+<div class="grid">
+<a class="card" href="#bai1">
+<small>Bài 1</small>
+<h3>Tệp tin và thư mục</h3>
+<p>Thực hành tạo, đổi tên, sao chép, di chuyển, xóa và khôi phục tệp trên Windows.</p>
+</a>
+<a class="card" href="#bai2">
+<small>Bài 2</small>
+<h3>Tìm kiếm và đánh giá thông tin học thuật</h3>
+<p>Tìm và đánh giá tài liệu về quản lý nguồn nhân lực trong doanh nghiệp khởi nghiệp tại Việt Nam.</p>
+</a>
+<a class="card" href="#bai3">
+<small>Bài 3</small>
+<h3>Viết prompt hiệu quả</h3>
+<p>So sánh ba cấp độ prompt (cơ bản, cải tiến, nâng cao) trên ba tác vụ học tập.</p>
+</a>
+<a class="card" href="#bai4">
+<small>Bài 4</small>
+<h3>Hợp tác trực tuyến cho dự án nhóm</h3>
+<p>Phối hợp nhóm 5 người trong một tuần để nghiên cứu tác động của AI tạo sinh đến tư duy phản biện và liêm chính học thuật của sinh viên KHXH&amp;NV.</p>
+</a>
+<a class="card" href="#bai5">
+<small>Bài 5</small>
+<h3>Sáng tạo nội dung với AI tạo sinh</h3>
+<p>Xây dựng bộ ấn phẩm cho dự án “Chi Chon Photobooth – Gói trọn thanh xuân” tại Cẩm Khê, Phú Thọ.</p>
+</a>
+<a class="card" href="#bai6">
+<small>Bài 6</small>
+<h3>Sử dụng AI có trách nhiệm</h3>
+<p>Tìm hiểu quy định, thực hành một nhiệm vụ có AI hỗ trợ và lập bộ nguyên tắc cá nhân.</p>
+</a>
+</div>
+</section>
+<article class="bai" id="bai1">
+<p class="k">Bài 1</p>
+<h1>Tệp tin và thư mục</h1>
+<section>
+<h2>Mục tiêu</h2>
+<p>Thực hành tạo, đổi tên, sao chép, di chuyển, xóa và khôi phục tệp trên Windows.</p>
+</section>
+<section>
+<h2>Quá trình và sản phẩm</h2>
+<h3>Cấu trúc thư mục</h3>
+<pre>D:\ThucHanh_PhungDucDuy
+├── GhiChuQuanTrong.txt
+└── TaiLieu\
+    ├── GhiChuQuanTrong.txt
+    └── DiChuyen.txt</pre>
+<p>Sơ đồ ghi lại trạng thái sau bước di chuyển tệp.</p>
+<h3>Quy tắc đặt tên</h3>
+<p>Đặt tên theo mẫu <b>MSSV_HoTen_NoiDung_NgayThang</b>, không dấu, không khoảng trắng. Ví dụ: <code>25030693_PhungDucDuy_TepThuMuc_20261014</code>.</p>
+<h3>Các bước thực hiện</h3>
+<div class="two">
+<figure>
+<img src="img/b1_1.jpg" alt="1. Mở File Explorer" loading="lazy">
+<figcaption>1. Mở File Explorer</figcaption>
+</figure>
+<figure>
+<img src="img/b1_2.jpg" alt="2. Truy cập ổ D:" loading="lazy">
+<figcaption>2. Truy cập ổ D:</figcaption>
+</figure>
+<figure>
+<img src="img/b1_3.jpg" alt="3. Tạo thư mục ThucHanh_PhungDucDuy" loading="lazy">
+<figcaption>3. Tạo thư mục ThucHanh_PhungDucDuy</figcaption>
+</figure>
+<figure>
+<img src="img/b1_4.jpg" alt="4. Mở thư mục vừa tạo" loading="lazy">
+<figcaption>4. Mở thư mục vừa tạo</figcaption>
+</figure>
+<figure>
+<img src="img/b1_5.jpg" alt="5. Tạo tệp GhiChu.txt" loading="lazy">
+<figcaption>5. Tạo tệp GhiChu.txt</figcaption>
+</figure>
+<figure>
+<img src="img/b1_6.jpg" alt="6. Đổi tên thành GhiChuQuanTrong.txt" loading="lazy">
+<figcaption>6. Đổi tên thành GhiChuQuanTrong.txt</figcaption>
+</figure>
+<figure>
+<img src="img/b1_7.jpg" alt="7. Tạo thư mục con TaiLieu" loading="lazy">
+<figcaption>7. Tạo thư mục con TaiLieu</figcaption>
+</figure>
+<figure>
+<img src="img/b1_8.jpg" alt="8. Sao chép tệp vào TaiLieu" loading="lazy">
+<figcaption>8. Sao chép tệp vào TaiLieu</figcaption>
+</figure>
+<figure>
+<img src="img/b1_9.jpg" alt="9. Tạo tệp DiChuyen.txt" loading="lazy">
+<figcaption>9. Tạo tệp DiChuyen.txt</figcaption>
+</figure>
+<figure>
+<img src="img/b1_10.jpg" alt="10. Chọn Cut tệp DiChuyen.txt" loading="lazy">
+<figcaption>10. Chọn Cut tệp DiChuyen.txt</figcaption>
+</figure>
+<figure>
+<img src="img/b1_11.jpg" alt="11. Tệp DiChuyen.txt sau khi chuyển sang TaiLieu" loading="lazy">
+<figcaption>11. Tệp DiChuyen.txt sau khi chuyển sang TaiLieu</figcaption>
+</figure>
+<figure>
+<img src="img/b1_12.jpg" alt="12. Xóa GhiChuQuanTrong.txt (vào Recycle Bin)" loading="lazy">
+<figcaption>12. Xóa GhiChuQuanTrong.txt (vào Recycle Bin)</figcaption>
+</figure>
+<figure>
+<img src="img/b1_13.jpg" alt="13. Xóa vĩnh viễn bằng Shift + Delete" loading="lazy">
+<figcaption>13. Xóa vĩnh viễn bằng Shift + Delete</figcaption>
+</figure>
+<figure>
+<img src="img/b1_14.jpg" alt="14. Khôi phục tệp từ Recycle Bin" loading="lazy">
+<figcaption>14. Khôi phục tệp từ Recycle Bin</figcaption>
+</figure>
+</div>
+</section>
+<section>
+<h2>Bài học rút ra</h2>
+<p>Sao chép (Copy) giữ lại tệp gốc, còn cắt (Cut) chuyển hẳn tệp đi. Tệp xóa bằng Delete có thể khôi phục, còn Shift + Delete thì xóa vĩnh viễn.</p>
+</section>
+<p class="back">
+<a href="#du-an">↑ Về danh sách dự án</a>
+</p>
+</article>
+<article class="bai" id="bai2">
+<p class="k">Bài 2</p>
+<h1>Tìm kiếm và đánh giá thông tin học thuật</h1>
+<section>
+<h2>Mục tiêu</h2>
+<p>Tìm và đánh giá tài liệu về quản lý nguồn nhân lực trong doanh nghiệp khởi nghiệp tại Việt Nam.</p>
+</section>
+<section>
+<h2>Quá trình và sản phẩm</h2>
+<h3>Nơi tìm kiếm</h3>
+<p>Google Scholar, ResearchGate, ScienceDirect, thư viện ĐHQGHN.</p>
+<h3>Câu lệnh tìm kiếm nâng cao (gợi ý để tra cứu)</h3>
+<ul>
+<li>
+<a href="https://scholar.google.com/scholar?q=%22qu%E1%BA%A3n%20tr%E1%BB%8B%20ngu%E1%BB%93n%20nh%C3%A2n%20l%E1%BB%B1c%22%20%22kh%E1%BB%9Fi%20nghi%E1%BB%87p%22%20Vi%E1%BB%87t%20Nam">
+<code>&quot;quản trị nguồn nhân lực&quot; &quot;khởi nghiệp&quot; Việt Nam</code>
+</a>
+</li>
+<li>
+<a href="https://scholar.google.com/scholar?q=%22human%20resource%20management%22%20AND%20startups%20AND%20Vietnam">
+<code>&quot;human resource management&quot; AND startups AND Vietnam</code>
+</a>
+</li>
+<li>
+<a href="https://scholar.google.com/scholar?q=%22employee%20retention%22%20SMEs%20Vietnam%20filetype%3Apdf">
+<code>&quot;employee retention&quot; SMEs Vietnam filetype:pdf</code>
+</a>
+</li>
+</ul>
+<h3>Tiêu chí đánh giá</h3>
+<p>Tác giả, cơ quan xuất bản, phương pháp, số trích dẫn, tính cập nhật.</p>
+<h3>Nguồn tham khảo</h3>
+<div class="tw">
+<table>
+<tr>
+<th>#</th>
+<th>Nguồn</th>
+<th>Loại</th>
+<th>Nhận xét</th>
+</tr>
+<tr>
+<td>1</td>
+<td>Armstrong, M. &amp; Taylor, S. (2020). <i>Armstrong's Handbook of Human Resource Management Practice</i>, 15th ed. Kogan Page</td>
+<td>Sách</td>
+<td>Khung lý thuyết toàn diện; cần điều chỉnh khi áp dụng ở Việt Nam</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Dessler, G. (2020). <i>Human Resource Management</i>, 16th ed. Pearson</td>
+<td>Sách</td>
+<td>Nhiều tình huống thực hành; đồ sộ so với startup nhỏ</td>
+</tr>
+<tr>
+<td>3</td>
+<td>ILO (2023). Xu hướng Việc làm và Xã hội Thế giới</td>
+<td>Báo cáo</td>
+<td>Bối cảnh vĩ mô; ít hướng dẫn cấp doanh nghiệp</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Navigos Group (2023). Báo cáo thị trường nhân sự</td>
+<td>Báo cáo</td>
+<td>Dữ liệu tuyển dụng thực tế; mẫu nghiêng về khối văn phòng</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Bộ LĐ-TB&amp;XH (2023). Bản tin thị trường lao động</td>
+<td>Báo cáo</td>
+<td>Số liệu chính thức; cập nhật có độ trễ</td>
+</tr>
+</table>
+</div>
+<h3>Bài báo khoa học</h3>
+<p>Tìm bổ sung với trợ lý AI ngày 30/12/2026.</p>
+<div class="tw">
+<table>
+<tr>
+<th>Bài báo</th>
+<th>Đánh giá</th>
+</tr>
+<tr>
+<td>
+<a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10560046/">Nguyen, P. N.-D., Mai, K. N. &amp; Le, T.-H. (2023). Strategic perspectives, creativity, and financial performance in Vietnamese SMEs. <i>Heliyon</i>
+</a>
+</td>
+<td>Khảo sát 382 quản lý, PLS-SEM; về chiến lược và sáng tạo, không chuyên về nhân sự</td>
+</tr>
+<tr>
+<td>
+<a href="https://doi.org/10.5267/j.msl.2020.11.004">Hai, H. V. và cộng sự (2021). The effects of strategy and market orientation on the performance of Vietnamese startups. <i>Management Science Letters</i>
+</a>
+</td>
+<td>Khảo sát 518 startup; bối cảnh khởi nghiệp, không chuyên về nhân sự</td>
+</tr>
+<tr>
+<td>
+<a href="https://openaccess.library.uitm.edu.my/find/Record/doaj-art-0441efd99b7743b4bfcd98649698f5db/Description">Huynh Thi Thu, S., Pham, M. &amp; Luc, H.-N. Leveraging digital human resource management to optimize organizational performance in Vietnam. <i>Humanities &amp; Social Sciences Communications</i>
+</a>
+</td>
+<td>360 doanh nghiệp; sát chủ đề chuyển đổi số nhân sự</td>
+</tr>
+<tr>
+<td>
+<a href="https://nrl.northumbria.ac.uk/id/eprint/46352/1/Boudlaie_et_al_Role_Human_Resource_Management.pdf">Boudlaie, H. và cộng sự (2022). The role of human resource management in the growth of startups</a>
+</td>
+<td>Nghiên cứu định tính nhiều trường hợp; sát chủ đề, cần lưu ý khác bối cảnh Việt Nam</td>
+</tr>
+</table>
+</div>
+</section>
+<section>
+<h2>Bài học rút ra</h2>
+<p>Doanh nghiệp khởi nghiệp khó cạnh tranh bằng lương, nên cần chú trọng văn hóa, lộ trình phát triển, lãnh đạo đồng hành và công nghệ quản trị nhân sự.</p>
+</section>
+<p class="back">
+<a href="#du-an">↑ Về danh sách dự án</a>
+</p>
+</article>
+<article class="bai" id="bai3">
+<p class="k">Bài 3</p>
+<h1>Viết prompt hiệu quả</h1>
+<section>
+<h2>Mục tiêu</h2>
+<p>So sánh ba cấp độ prompt (cơ bản, cải tiến, nâng cao) trên ba tác vụ học tập.</p>
+</section>
+<section>
+<h2>Quá trình và sản phẩm</h2>
+<h3>Tác vụ 1: Tóm tắt bài đọc</h3>
+<b>Cơ bản</b>
+<pre class="pr">Hãy tóm tắt bài đọc học thuật sau đây cho tôi: [tài liệu]</pre>
+<b>Cải tiến</b>
+<pre class="pr">Hãy tóm tắt tài liệu học thuật dưới đây thành 5 điểm chính. Yêu cầu: ngôn ngữ ngắn gọn, rõ ràng, làm nổi bật luận điểm trung tâm và phương pháp nghiên cứu. Định dạng gạch đầu dòng. Tài liệu: [tài liệu]</pre>
+<b>Nâng cao (rút gọn)</b>
+<pre class="pr">Vai trò: Giáo sư phân tích tài liệu. Tóm tắt theo từng bước: câu hỏi nghiên cứu → phương pháp/bằng chứng → kết quả → hạn chế, theo một ví dụ mẫu.</pre>
+<p>
+<b>Kết quả prompt cơ bản (trích)</b>
+</p>
+<pre class="pr">Ranh giới được xác định bởi hai tiêu chí:
+1. Mức độ đóng góp trí tuệ thực chất của người học.
+2. Tính minh bạch.
+…
+Ý chính: Vấn đề cốt lõi là ai thực hiện phần tư duy sáng tạo và việc đó có được công khai hay không, chứ không phải công cụ có được sử dụng hay không.</pre>
+<p>
+<b>Kết quả prompt cải tiến (trích)</b>
+</p>
+<pre class="pr">- Luận điểm trung tâm: Trong giáo dục đại học, đạo đức không phụ thuộc vào việc có dùng AI hay không. Ranh giới nằm ở hai tiêu chí: mức độ đóng góp trí tuệ thực chất của người học và sự minh bạch.
+…
+- Phương pháp: Tài liệu là một luận giải khái niệm, không có thực nghiệm hay dữ liệu khảo sát.</pre>
+<p>Đầu vào: đoạn “Ranh giới giữa hỗ trợ hợp lý và gian lận học thuật” (Bài 6).<br>
+<b>Nhận xét:</b> bản cải tiến đúng 5 gạch đầu dòng và nêu thêm phương pháp của tài liệu.</p>
+<h3>Tác vụ 2: Giải thích khái niệm</h3>
+<b>Cơ bản</b>
+<pre class="pr">Overfitting trong Machine Learning là gì?</pre>
+<b>Cải tiến</b>
+<pre class="pr">Hãy giải thích khái niệm Overfitting trong Machine Learning cho sinh viên năm nhất. Bao gồm: định nghĩa ngắn gọn, nguyên nhân, 2-3 cách khắc phục phổ biến. Tránh công thức toán phức tạp.</pre>
+<b>Nâng cao (rút gọn)</b>
+<pre class="pr">Vai trò: Giảng viên. Giải thích 5 bước: định nghĩa 1 câu → ẩn dụ → phân tích kỹ thuật → ví dụ thực tế → 1 câu hỏi kiểm tra nhanh.</pre>
+<p>
+<b>Kết quả prompt cơ bản (trích)</b>
+</p>
+<pre class="pr">Overfitting (quá khớp) là hiện tượng mô hình học quá sát dữ liệu huấn luyện, kể cả nhiễu và các chi tiết ngẫu nhiên, nên hoạt động tốt trên dữ liệu đã thấy nhưng kém trên dữ liệu mới chưa từng thấy.</pre>
+<p>
+<b>Kết quả prompt cải tiến (trích)</b>
+</p>
+<pre class="pr">Ví dụ dễ hiểu: Một sinh viên học thuộc lòng đáp án của đề thi năm ngoái, kể cả các lỗi in sai. Khi gặp đề thi mới, em làm không được vì chỉ nhớ đề cũ mà chưa hiểu kiến thức.</pre>
+<p>
+<b>Nhận xét:</b> bản cơ bản liệt kê nhiều kỹ thuật; bản cải tiến gọn hơn, có ví dụ gần với sinh viên và chỉ nêu 3 cách khắc phục chính.</p>
+<h3>Tác vụ 3: Tạo câu hỏi ôn tập</h3>
+<b>Cơ bản</b>
+<pre class="pr">Tạo cho tôi 5 câu hỏi trắc nghiệm về Triết học Mác - Lênin.</pre>
+<b>Cải tiến</b>
+<pre class="pr">Tạo bộ 5 câu hỏi trắc nghiệm về chủ đề 'Quy luật Giá trị' trong Kinh tế Chính trị, mỗi câu 4 phương án, kèm đáp án và giải thích ngắn.</pre>
+<b>Nâng cao (rút gọn)</b>
+<pre class="pr">Vai trò: Chuyên gia thiết kế đề. 5 câu theo thang Bloom về Quy luật Giá trị, giải thích đáp án đúng và từng phương án sai.</pre>
+<p>
+<b>Kết quả prompt cơ bản (trích)</b>
+</p>
+<pre class="pr">Câu 2. Vấn đề cơ bản của triết học là gì?
+A. Mối quan hệ giữa lý luận và thực tiễn
+B. Mối quan hệ giữa vật chất và ý thức
+C. Mối quan hệ giữa cái chung và cái riêng
+D. Mối quan hệ giữa nguyên nhân và kết quả
+…
+Đáp án: 1-A, 2-B, 3-B, 4-C, 5-D</pre>
+<p>
+<b>Kết quả prompt cải tiến (trích)</b>
+</p>
+<pre class="pr">Câu 2. Thời gian lao động xã hội cần thiết được hiểu là: …
+Đáp án B: Đây là định nghĩa chuẩn: thời gian hao phí trong điều kiện trung bình của xã hội.</pre>
+<p>
+<b>Nhận xét:</b> bản cơ bản chỉ đưa đáp án; bản cải tiến bám sát chủ đề và có giải thích từng câu.</p>
+<h3>So sánh</h3>
+<div class="tw">
+<table>
+<tr>
+<th>Tiêu chí</th>
+<th>Cơ bản</th>
+<th>Cải tiến</th>
+<th>Nâng cao</th>
+</tr>
+<tr>
+<td>Đúng bối cảnh</td>
+<td>Trung bình</td>
+<td>Khá</td>
+<td>Rất cao</td>
+</tr>
+<tr>
+<td>Cấu trúc</td>
+<td>Tự do</td>
+<td>Có cấu trúc</td>
+<td>Rõ ràng, phân tầng</td>
+</tr>
+<tr>
+<td>Độ sâu</td>
+<td>Ghi nhớ</td>
+<td>Thông hiểu</td>
+<td>Phân tích, phản biện</td>
+</tr>
+<tr>
+<td>Ứng dụng tự học</td>
+<td>Thấp</td>
+<td>Khá</td>
+<td>Cao</td>
+</tr>
+</table>
+</div>
+<p>Kết quả ở trên được chạy bằng Claude Haiku (Anthropic) ngày 30/12/2026, thông qua trợ lý AI, mỗi prompt một lần. Prompt nâng cao chưa được chạy lại.</p>
+</section>
+<section>
+<h2>Bài học rút ra</h2>
+<p>Gán vai trò, chia bước suy luận, đưa ví dụ mẫu và đặt ràng buộc rõ giúp câu trả lời sát yêu cầu hơn. Khung C.L.E.A.R: ngắn gọn có bối cảnh, cấu trúc logic, ràng buộc rõ, học chủ động, hỏi tiếp để đào sâu.</p>
+</section>
+<p class="back">
+<a href="#du-an">↑ Về danh sách dự án</a>
+</p>
+</article>
+<article class="bai" id="bai4">
+<p class="k">Bài 4</p>
+<h1>Hợp tác trực tuyến cho dự án nhóm</h1>
+<section>
+<h2>Mục tiêu</h2>
+<p>Phối hợp nhóm 5 người trong một tuần để nghiên cứu tác động của AI tạo sinh đến tư duy phản biện và liêm chính học thuật của sinh viên KHXH&amp;NV.</p>
+</section>
+<section>
+<h2>Quá trình và sản phẩm</h2>
+<h3>Vai trò của tôi</h3>
+<p>Phụ trách mảng đạo đức, liêm chính học thuật; viết mở đầu, kết luận và tổng hợp báo cáo.</p>
+<h3>Công cụ</h3>
+<div class="tw">
+<table>
+<tr>
+<th>Công cụ</th>
+<th>Dùng để làm gì</th>
+</tr>
+<tr>
+<td>Bảng phân công trực tuyến</td>
+<td>Theo dõi người phụ trách, hạn và trạng thái</td>
+</tr>
+<tr>
+<td>Google Docs</td>
+<td>Viết chung, đề xuất sửa, bình luận</td>
+</tr>
+<tr>
+<td>Google Drive</td>
+<td>Lưu trữ tài liệu theo thư mục</td>
+</tr>
+<tr>
+<td>Zalo</td>
+<td>Trao đổi, bình chọn, ghim thông báo</td>
+</tr>
+<tr>
+<td>Google Meet</td>
+<td>Họp trực tuyến</td>
+</tr>
+</table>
+</div>
+<h3>Minh chứng</h3>
+<p>Mặt và tên thành viên khác đã được làm mờ.</p>
+<figure>
+<img src="img/b4_task.jpg" alt="Bảng phân công công việc" loading="lazy">
+<figcaption>Bảng phân công công việc</figcaption>
+</figure>
+<div class="two">
+<figure>
+<img src="img/b4_doc1.jpg" alt="Phần mở đầu của báo cáo nhóm" loading="lazy">
+<figcaption>Phần mở đầu của báo cáo nhóm</figcaption>
+</figure>
+<figure>
+<img src="img/b4_doc2.jpg" alt="Phần kết luận" loading="lazy">
+<figcaption>Phần kết luận</figcaption>
+</figure>
+<figure>
+<img src="img/b4_zalo1.jpg" alt="Thông báo và bình chọn nhận nhiệm vụ" loading="lazy">
+<figcaption>Thông báo và bình chọn nhận nhiệm vụ</figcaption>
+</figure>
+<figure>
+<img src="img/b4_zalo2.jpg" alt="Bình chọn đề tài" loading="lazy">
+<figcaption>Bình chọn đề tài</figcaption>
+</figure>
+<figure>
+<img src="img/b4_meet.jpg" alt="Họp nhóm trên Google Meet" loading="lazy">
+<figcaption>Họp nhóm trên Google Meet</figcaption>
+</figure>
+</div>
+<h3>Khó khăn và cách giải quyết</h3>
+<ul>
+<li>Sửa đè lên nhau: thống nhất dùng chế độ Đề xuất và Bình luận.</li>
+<li>Tin quan trọng bị trôi: ghim tin, gắn thẻ và yêu cầu xác nhận.</li>
+<li>Tệp đặt tên lộn xộn: phân loại lại và hướng dẫn quy tắc đặt tên.</li>
+</ul>
+</section>
+<section>
+<h2>Bài học rút ra</h2>
+<p>Công cụ chỉ hiệu quả khi nhóm có quy ước rõ ràng, và việc chủ động cập nhật tiến độ giúp tránh điểm nghẽn.</p>
+</section>
+<p class="back">
+<a href="#du-an">↑ Về danh sách dự án</a>
+</p>
+</article>
+<article class="bai" id="bai5">
+<p class="k">Bài 5</p>
+<h1>Sáng tạo nội dung với AI tạo sinh</h1>
+<section>
+<h2>Mục tiêu</h2>
+<p>Xây dựng bộ ấn phẩm cho dự án “Chi Chon Photobooth – Gói trọn thanh xuân” tại Cẩm Khê, Phú Thọ.</p>
+</section>
+<section>
+<h2>Quá trình và sản phẩm</h2>
+<h3>Sản phẩm</h3>
+<figure>
+<img src="img/b5_info.jpg" alt="Infographic tổng quan dự án (AI tạo)" loading="lazy">
+<figcaption>Infographic tổng quan dự án (AI tạo)</figcaption>
+</figure>
+<figure>
+<img src="img/b5_mock.jpg" alt="Phối cảnh không gian quán (hình giả lập do AI tạo, không phải ảnh thật)" loading="lazy">
+<figcaption>Phối cảnh không gian quán (hình giả lập do AI tạo, không phải ảnh thật)</figcaption>
+</figure>
+<h3>Công cụ</h3>
+<div class="tw">
+<table>
+<tr>
+<th>Công cụ</th>
+<th>AI làm gì</th>
+</tr>
+<tr>
+<td>Google Gemini</td>
+<td>Lên nội dung, phân tích khách hàng, kế hoạch truyền thông</td>
+</tr>
+<tr>
+<td>Imagen (trong Gemini)</td>
+<td>Phối cảnh quán và infographic</td>
+</tr>
+<tr>
+<td>Canva AI</td>
+<td>Sửa chữ, bố cục, đổi kích thước</td>
+</tr>
+</table>
+</div>
+<h3>Prompt đã dùng</h3>
+<pre class="pr">lên nội dung cho dự án sáng tạo quán photobooth tại cẩm khê phú thọ với tên cửa hàng là Chi Chon Photobooth</pre>
+<pre class="pr">tạo vài cái hình ảnh liên quan đến chủ đề</pre>
+<pre class="pr">tạo luôn cho 1 cái infographic về nội dung</pre>
+<pre class="pr">nhiều chữ hơn đặc sắc hơn</pre>
+<div class="two">
+<figure>
+<img src="img/b5_gemini.jpg" alt="Nội dung Gemini đề xuất" loading="lazy">
+<figcaption>Nội dung Gemini đề xuất</figcaption>
+</figure>
+<figure>
+<img src="img/b5_canva.jpg" alt="Thiết kế thử trên Canva" loading="lazy">
+<figcaption>Thiết kế thử trên Canva</figcaption>
+</figure>
+</div>
+<h3>Đóng góp của tôi</h3>
+<p>Chọn địa điểm và tên thương hiệu, giới hạn giá 50.000–130.000 đồng, yêu cầu nâng cấp infographic, rà soát và quyết định bố cục.</p>
+<h3>Đạo đức khi dùng AI</h3>
+<p>Ghi rõ hình do AI tạo, kiểm chứng số liệu, không sao chép phong cách hay nhãn hiệu được bảo hộ.</p>
+</section>
+<section>
+<h2>Bài học rút ra</h2>
+<p>AI giúp biến ý tưởng thành hình rất nhanh nhưng còn lỗi chữ, lặp dòng và thiếu hiểu biết địa phương, nên người làm phải kiểm tra lại.</p>
+</section>
+<p class="back">
+<a href="#du-an">↑ Về danh sách dự án</a>
+</p>
+</article>
+<article class="bai" id="bai6">
+<p class="k">Bài 6</p>
+<h1>Sử dụng AI có trách nhiệm</h1>
+<section>
+<h2>Mục tiêu</h2>
+<p>Tìm hiểu quy định, thực hành một nhiệm vụ có AI hỗ trợ và lập bộ nguyên tắc cá nhân.</p>
+</section>
+<section>
+<h2>Quá trình và sản phẩm</h2>
+<h3>Nhiệm vụ thực hành</h3>
+<p>Xây dựng khung cho tiểu luận 2.500 từ “Tác động hai mặt của AI tạo sinh đối với tư duy phản biện của sinh viên KHXH&amp;NV” với Google Gemini (12/2026). AI gợi ý khía cạnh, từ khóa, giải thích <i>cognitive offloading</i> và phản biện dàn ý; phần viết do tôi tự làm.</p>
+<h3>Nguyên tắc của tôi</h3>
+<ol>
+<li>Tự đọc đề và phác ý trước khi hỏi AI.</li>
+<li>Không sao chép nguyên văn câu chữ của AI.</li>
+<li>Kiểm chứng mọi số liệu, văn bản pháp luật và tài liệu tham khảo.</li>
+<li>Lưu prompt và khai báo việc dùng AI.</li>
+<li>Không tải dữ liệu cá nhân hay tài liệu nội bộ lên AI.</li>
+<li>Giữ thời gian đọc và viết không dùng AI.</li>
+</ol>
+<figure>
+<img src="img/b6_info.jpg" alt="Infographic sử dụng AI có trách nhiệm" loading="lazy">
+<figcaption>Infographic sử dụng AI có trách nhiệm</figcaption>
+</figure>
+<h3>Tài liệu tham khảo</h3>
+<ul>
+<li>Risko, E. F. &amp; Gilbert, S. J. (2016). Cognitive offloading. <i>Trends in Cognitive Sciences</i>, 20(9), 676–688.</li>
+<li>APA (2023). How to cite ChatGPT. APA Style Blog.</li>
+<li>
+<a href="https://thuvienphapluat.vn/van-ban/EN/Cong-nghe-thong-tin/Circular-49-2026-TT-BGDDT-application-of-technology-in-higher-education-and-vocational-education/715216/tieng-anh.aspx">Bộ GD&amp;ĐT (2026). Thông tư 49/2026/TT-BGDĐT về ứng dụng công nghệ trong giáo dục đại học, giáo dục nghề nghiệp</a>.</li>
+</ul>
+</section>
+<section>
+<h2>Bài học rút ra</h2>
+<p>Ranh giới nằm ở mức đóng góp thật của người học và sự minh bạch, không chỉ ở việc có dùng AI hay không.</p>
+</section>
+<p class="back">
+<a href="#du-an">↑ Về danh sách dự án</a>
+</p>
+</article>
+<section id="tong-ket">
+<h2>Tổng kết</h2>
+<h3>Trải nghiệm</h3>
+<p>Qua sáu bài, tôi đi từ thao tác quản lý tệp đến tìm tài liệu, viết prompt, làm việc nhóm trực tuyến và sáng tạo với AI.</p>
+<h3>Kỹ năng quan trọng nhất</h3>
+<p>Đánh giá nguồn tin, đặt yêu cầu rõ ràng cho AI và phối hợp nhóm bằng công cụ số.</p>
+<h3>Điều tâm đắc</h3>
+<p>AI là công cụ hỗ trợ; người học vẫn phải kiểm chứng và chịu trách nhiệm.</p>
+<h3>Thách thức</h3>
+<p>Khó nhất là gom sản phẩm từ nhiều bài thành một cấu trúc thống nhất, chọn minh chứng phù hợp và che thông tin cá nhân của bạn cùng nhóm. Tôi xử lý bằng cách dùng chung một bố cục cho mọi bài và kiểm tra lại từng ảnh, từng nguồn trước khi đăng.</p>
+</section>
+</main>
+<footer>Phùng Đức Duy · 25030693 · Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo</footer>
+<button id="music">🔇 Bật nhạc</button>
+<script>
+const cv=document.getElementById('fx'),x=cv.getContext('2d');let W,H;
+function size(){W=cv.width=innerWidth;H=cv.height=innerHeight}size();addEventListener('resize',size);
+const R=Math.random;
+const stars=Array.from({length:110},()=>({x:R(),y:R(),r:R()*1.8+.4,p:R()*7}));
+const petals=Array.from({length:28},()=>({x:R(),y:R(),s:R()*7+6,v:R()*.6+.35,p:R()*7}));
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function draw(t){t/=1000;x.clearRect(0,0,W,H);
+for(const s of stars){const a=calm?.5:.2+.8*Math.abs(Math.sin(t*1.3+s.p)),X=s.x*W,Y=s.y*H;x.globalAlpha=a*.8;x.fillStyle='#fff6d5';x.beginPath();x.arc(X,Y,s.r,0,7);x.fill();
+if(s.r>1.7){x.fillRect(X-6,Y-.5,12,1);x.fillRect(X-.5,Y-6,1,12)}}
+if(!calm)for(const p of petals){p.y+=p.v/H*1.4;if(p.y>1.05){p.y=-.05;p.x=R()}
+x.save();x.translate(p.x*W+Math.sin(t+p.p)*30,p.y*H);x.rotate(t*.8+p.p);x.scale(1,.55+.4*Math.sin(t*2+p.p));x.globalAlpha=.8;x.fillStyle=p.p>3.5?'#ffc4dd':'#e8efff';
+x.beginPath();x.moveTo(0,-p.s);x.bezierCurveTo(p.s,-p.s/2,p.s*.7,p.s*.8,0,p.s);x.bezierCurveTo(-p.s*.7,p.s*.8,-p.s,-p.s/2,0,-p.s);x.fill();x.restore()}
+requestAnimationFrame(draw)}requestAnimationFrame(draw);
+let ac,out,timer,step=0,on=false;const btn=document.getElementById('music');
+const chords=[[60,64,67,71],[57,60,64,67],[53,57,60,64],[55,59,62,65]];
+function tone(n,d,v){const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type='sine';o.frequency.value=440*2**((n-69)/12);
+g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.03);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(out);o.start(t);o.stop(t+d)}
+function tick(){const c=chords[(step>>3)%4],i=step%8;tone(c[[0,1,2,3,2,1,2,3][i]]+12,1.6,.09);if(i==0){tone(c[0]-12,3,.12);tone(c[2],3,.04)}step++}
+function music(v){on=v;try{if(!ac){ac=new AudioContext();out=ac.createGain();out.connect(ac.destination)}
+if(v){ac.resume();out.gain.value=1;clearInterval(timer);timer=setInterval(tick,420)}else{clearInterval(timer);out.gain.value=0}}catch(e){}
+btn.textContent=v?'🔊 Tắt nhạc':'🔇 Bật nhạc'}
+btn.onclick=()=>music(!on);
+document.getElementById('open').onclick=()=>{document.getElementById('curtain').classList.add('open');music(true)};
+</script>
+</body>
+</html>
